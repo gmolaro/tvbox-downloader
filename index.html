@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVBOXDOWNLOADER | Premium</title>
+    <style>
+        :root {
+            --primary: #f39c12;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --card-hover: #252525;
+            --text-main: #e0e0e0;
+            --accent-blue: #3498db;
+            --accent-green: #2ecc71;
+            --accent-red: #e74c3c;
+            --accent-purple: #9b59b6;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            width: 100%; 
+            max-width: 1200px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        h1 { 
+            color: var(--primary); 
+            margin-bottom: 10px; 
+            font-size: 3em; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
+        }
+        
+        .super-code {
+            background: linear-gradient(45deg, #d35400, #f39c12, #f1c40f);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            color: #000;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: 900;
+            margin: 25px 0;
+            font-size: 1.4em;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+            display: inline-block;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .search-container { 
+            width: 100%; 
+            max-width: 600px; 
+            margin: 0 auto 40px; 
+            position: relative;
+        }
+        
+        #searchBar {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: 2px solid #333;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1.1em;
+            outline: none;
+            transition: all 0.3s;
+            padding-left: 50px;
+        }
+        
+        #searchBar:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 20px rgba(243, 156, 18, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .category-title {
+            width: 100%;
+            max-width: 1200px;
+            border-bottom: 3px solid var(--primary);
+            margin: 50px auto 25px;
+            padding-bottom: 15px;
+            font-size: 1.6em;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #333;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before { left: 100%; }
+        
+        .card:hover { 
+            border-color: var(--primary); 
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            background: var(--card-hover);
+        }
+        
+        .card.hidden { display: none; }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .app-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), #e67e22);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+        
+        .app-name { 
+            font-weight: 800; 
+            font-size: 1.2em; 
+            color: #fff;
+            flex: 1;
+        }
+        
+        .app-category {
+            font-size: 0.75em;
+            padding: 4px 10px;
+            background: var(--glass);
+            border-radius: 20px;
+            color: #888;
+        }
+        
+        .credenciales {
+            background: linear-gradient(135deg, rgba(41, 128, 185, 0.2), rgba(41, 128, 185, 0.05));
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            color: #aed6f1;
+            border-left: 4px solid var(--accent-blue);
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        
+        .credenciales strong {
+            color: var(--accent-blue);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .action-row { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 8px; 
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9em;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:active { transform: scale(0.95); }
+        
+        .btn-dl { 
+            background: linear-gradient(135deg, var(--accent-green), #27ae60); 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn-dl:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-copy { 
+            background: linear-gradient(135deg, var(--accent-blue), #2980b9); 
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-code {
+            background: linear-gradient(135deg, var(--accent-purple), #8e44ad);
+            color: white;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .note {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(241, 196, 15, 0.1);
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: #f1c40f;
+            border-left: 3px solid #f1c40f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #toast {
+            visibility: hidden;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+        
+        #toast.show { 
+            visibility: visible; 
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translate(-50%, 20px); } 
+            to { opacity: 1; transform: translate(-50%, 0); } 
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 15px 25px;
+            background: var(--glass);
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.85em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .container { grid-template-columns: 1fr; }
+            .super-code { font-size: 1.1em; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📺 TVBOXDOWNLOADER</h1>
+        <div class="super-code">⚡ SUPER CÓDIGO: 730116</div>
+        
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value" id="appCount">0</div>
+                <div class="stat-label">Apps</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Free</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">4K</div>
+                <div class="stat-label">Quality</div>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchBar" placeholder="Buscar aplicación, código o categoría..." onkeyup="filterApps()">
+        </div>
+    </header>
+
+    <div id="toast">✅ ¡Copiado al portapapeles!</div>
+
+    <div class="category-title">⭐ Aplicaciones Premium</div>
+    <div class="container" id="main-container"></div>
+
+    <div id="dynamic-categories"></div>
+
+    <script>
+        // Datos de aplicaciones principales con metadatos completos
+        const mainApps = [
+            { 
+                name: "TV CLASICA", 
+                icon: "📡",
+                category: "IPTV",
+                links: ["4303057"], 
+                creds: "Servidor: tv.m3uts.xyz\nUsuario: m\nContraseña: m",
+                description: "Televisión clásica en vivo"
+            },
+            { 
+                name: "Player Pro", 
+                icon: "▶️",
+                category: "Media",
+                links: ["7630915"], 
+                creds: "Servidor: plpro.org\nUsuario: p\nContraseña: p",
+                description: "Reproductor multimedia profesional"
+            },
+            { 
+                name: "XuperTv 4.99.2", 
+                icon: "🎯",
+                category: "IPTV",
+                links: ["6599594"],
+                description: "Clon premium de XuperTV"
+            },
+            { 
+                name: "NetMirror", 
+                icon: "🎬",
+                category: "Streaming",
+                links: ["5930680", "4888683"], 
+                note: "Clave de acceso: 111111",
+                description: "Espejo de contenido streaming"
+            },
+            { 
+                name: "Geesport 3.3", 
+                icon: "⚽",
+                category: "Deportes",
+                links: ["2896261"],
+                description: "Eventos deportivos en vivo"
+            },
+            { 
+                name: "SportzX 2.1", 
+                icon: "🏆",
+                category: "Deportes",
+                links: ["2062462", "3328918"],
+                description: "Deportes internacionales HD"
+            },
+            { 
+                name: "MXL Movies Full", 
+                icon: "🎥",
+                category: "Películas",
+                links: ["912362"],
+                description: "Catálogo completo de películas"
+            },
+            { 
+                name: "Magma +", 
+                icon: "🔥",
+                category: "Entretenimiento",
+                links: ["9614394"],
+                description: "Contenido premium variado"
+            },
+            { 
+                name: "KrakenTv", 
+                icon: "🦑",
+                category: "IPTV",
+                links: ["5461541"],
+                description: "Televisión por internet estable"
+            },
+            { 
+                name: "Kodi 22 Piers", 
+                icon: "🌀",
+                category: "Media Center",
+                links: ["5698908", "483927"],
+                description: "Centro multimedia definitivo"
+            },
+            { 
+                name: "Stremio", 
+                icon: "📱",
+                category: "Streaming",
+                links: ["71893"],
+                description: "Agregador de streaming"
+            },
+            { 
+                name: "Proton VPN", 
+                icon: "🔒",
+                category: "VPN",
+                links: ["28907"],
+                description: "VPN segura y gratuita"
+            }
+        ];
+
+        // Categorías expandidas con códigos reales
+        const categories = {
+            "🎬 Películas y Series": [
+                {name: "Cinema HD", code: "4042363"},
+                {name: "BeeTV", code: "3089775"},
+                {name: "FilmPlus", code: "387646"},
+                {name: "VivaTV", code: "762179"},
+                {name: "OnStream", code: "2580217"},
+                {name: "CloudStream", code: "573181"}
+            ],
+            "⚽ Deportes": [
+                {name: "SportzX", code: "5699355"},
+                {name: "Cricfy TV", code: "5555955"},
+                {name: "Sportzfy", code: "9853983"},
+                {name: "HD Streamz", code: "3269418"},
+                {name: "Live Net TV", code: "6681738"},
+                {name: "TVMob", code: "1831292"}
+            ],
+            "📺 TV en Vivo": [
+                {name: "Pluto TV", code: "9280029"},
+                {name: "Ola TV", code: "1629347"},
+                {name: "Swift Streamz", code: "574588"},
+                {name: "AOS TV", code: "356251"},
+                {name: "Streamfire", code: "7571153"}
+            ],
+            "🌐 IPTV Players": [
+                {name: "IPTV Smarters", code: "345678"},
+                {name: "TiviMate", code: "308778"},
+                {name: "Perfect Player", code: "547801"},
+                {name: "GSE Smart IPTV", code: "937824"}
+            ],
+            "🛠️ Utilidades": [
+                {name: "Downloader", code: "285882"},
+                {name: "FileLinked", code: "518392"},
+                {name: "Aptoide TV", code: "357997"},
+                {name: "Send Files to TV", code: "638869"},
+                {name: "Analitycs", code: "634932"}
+            ],
+            "🔒 VPNs Recomendadas": [
+                {name: "Surfshark VPN", code: "3268898"},
+                {name: "IPVanish", code: "36232"},
+                {name: "NordVPN", code: "288284"},
+                {name: "ExpressVPN", code: "473792"}
+            ]
+        };
+
+        const mainContainer = document.getElementById('main-container');
+        
+        // Renderizar Apps Principales
+        mainApps.forEach(app => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.dataset.category = app.category;
+            
+            let actions = app.links.map((l, idx) => `
+                <div class="action-row">
+                    <a href="https://go.aftvnews.com/${l}" class="btn btn-dl" target="_blank" rel="noopener">
+                        <span>⬇️</span> Descargar
+                    </a>
+                    <button class="btn btn-copy" onclick="copyText('${l}')">
+                        <span>📋</span> ${l}
+                    </button>
+                </div>
+            `).join('');
+            
+            card.innerHTML = `
+                <div class="app-header">
+                    <div class="app-icon">${app.icon}</div>
+                    <div>
+                        <div class="app-name">${app.name}</div>
+                        <div style="font-size: 0.85em; color: #888;">${app.description}</div>
+                    </div>
+                    <span class="app-category">${app.category}</span>
+                </div>
+                ${app.creds ? `
+                    <div class="credenciales">
+                        <strong>🔐 Credenciales:</strong>
+                        ${app.creds.replace(/\n/g, '<br>')}
+                    </div>
+                ` : ''}
+                ${actions}
+                ${app.note ? `
+                    <div class="note">
+                        <span>🔑</span>
+                        <span>${app.note}</span>
+                    </div>
+                ` : ''}
+            `;
+            mainContainer.appendChild(card);
+        });
+
+        // Renderizar Categorías
+        const dynamicCat = document.getElementById('dynamic-categories');
+        for (const [catName, appList] of Object.entries(categories)) {
+            const title = document.createElement('div');
+            title.className = 'category-title';
+            title.innerText = catName;
+            dynamicCat.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = 'container';
+            
+            appList.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.name = app.name.toLowerCase();
+                card.dataset.code = app.code;
+                
+                card.innerHTML = `
+                    <div class="app-header">
+                        <div class="app-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            ${catName.split(' ')[0]}
+                        </div>
+                        <div class="app-name">${app.name}</div>
+                    </div>
+                    <div class="action-row">
+                        <a href="https://go.aftvnews.com/${app.code}" class="btn btn-dl" target="_blank" rel="noopener">
+                            <span>🚀</span> Instalar Ahora
+                        </a>
+                        <button class="btn btn-code" onclick="copyText('${app.code}')">
+                            <span>📋</span> ${app.code}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            dynamicCat.appendChild(grid);
+        }
+
+        // Actualizar contador
+        document.getElementById('appCount').innerText = 
+            mainApps.length + Object.values(categories).flat().length;
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const t = document.getElementById('toast');
+                t.innerHTML = `✅ ¡Código <strong>${text}</strong> copiado!`;
+                t.className = "show";
+                setTimeout(() => t.className = "", 3000);
+            }).catch(() => {
+                // Fallback para navegadores antiguos
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                const t = document.getElementById('toast');
+                t.innerHTML = `✅ ¡Código <strong>${text}</strong> copiado!`;
+                t.className = "show";
+                setTimeout(() => t.className = "", 3000);
+            });
+        }
+
+        function filterApps() {
+            const query = document.getElementById('searchBar').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(c => {
+                const text = c.innerText.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const shouldShow = text.includes(query);
+                c.classList.toggle('hidden', !shouldShow);
+            });
+        }
+        
+        // Efecto de entrada suave
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.card').forEach((card, idx) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, idx * 50);
+            });
+        });
+    </script>
+</body>
+</html>
